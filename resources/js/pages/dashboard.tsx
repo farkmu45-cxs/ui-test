@@ -80,14 +80,22 @@ const invoices = [
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
-        title: 'Dashboard',
+        title: 'Home',
+        href: dashboard().url,
+    },
+    {
+        title: 'Master Data',
+        href: dashboard().url,
+    },
+     {
+        title: 'Entity',
         href: dashboard().url,
     },
 ];
 
 export default function Dashboard() {
     return (
-        <AppLayout breadcrumbs={breadcrumbs}>
+        <AppLayout breadcrumbTitle='Master Data' breadcrumbs={breadcrumbs}>
             <Head title="Dashboard" />
             <Alert variant="success">
                 <AlertDescription>

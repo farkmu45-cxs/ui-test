@@ -26,7 +26,7 @@ export function Breadcrumbs({
                                 <Fragment key={index}>
                                     <BreadcrumbItem>
                                         {isLast ? (
-                                            <BreadcrumbPage>
+                                            <BreadcrumbPage className='font-semibold'>
                                                 {item.title}
                                             </BreadcrumbPage>
                                         ) : (

@@ -7,10 +7,11 @@ import type { PropsWithChildren } from 'react';
 export default function AppHeaderLayout({
     children,
     breadcrumbs,
-}: PropsWithChildren<{ breadcrumbs?: BreadcrumbItem[] }>) {
+    breadcrumbTitle
+}: PropsWithChildren<{ breadcrumbs?: BreadcrumbItem[], breadcrumbTitle?: string }>) {
     return (
         <AppShell>
-            <AppHeader breadcrumbs={breadcrumbs} />
+            <AppHeader breadcrumbTitle={breadcrumbTitle} breadcrumbs={breadcrumbs} />
             <AppContent>{children}</AppContent>
         </AppShell>
     );

@@ -57,9 +57,10 @@ const activeItemStyles = 'text-primary dark:text-primary bg-gray-100';
 
 interface AppHeaderProps {
     breadcrumbs?: BreadcrumbItem[];
+    breadcrumbTitle?: string
 }
 
-export function AppHeader({ breadcrumbs = [] }: AppHeaderProps) {
+export function AppHeader({ breadcrumbs = [], breadcrumbTitle }: AppHeaderProps) {
     const page = usePage();
     return (
         <>
@@ -139,10 +140,7 @@ export function AppHeader({ breadcrumbs = [] }: AppHeaderProps) {
                                             href={item.href}
                                             className={cn(
                                                 navigationMenuTriggerStyle(),
-                                                isSameUrl(
-                                                    page.url,
-                                                    item.href,
-                                                )
+                                                isSameUrl(page.url, item.href)
                                                     ? activeItemStyles
                                                     : 'text-neutral-600 dark:text-neutral-400',
                                                 'h-9 cursor-pointer px-3 font-semibold',
@@ -165,23 +163,22 @@ export function AppHeader({ breadcrumbs = [] }: AppHeaderProps) {
                         >
                             <Power className="h-5 w-5" />
                         </Button>
-                        <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-9 w-9"
-                        >
+                        <Button variant="ghost" size="icon" className="h-9 w-9">
                             <Camera className="h-5 w-5" />
                         </Button>
                     </div>
                 </div>
-            </div>
-            {breadcrumbs.length > 1 && (
-                <div className="flex w-full border-b border-sidebar-border/70">
-                    <div className="mx-auto flex h-12 w-full items-center justify-start px-4 text-neutral-500 md:max-w-7xl">
-                        <Breadcrumbs breadcrumbs={breadcrumbs} />
+                {breadcrumbs.length > 1 && (
+                    <div className="w-full border-t border-t-gray-100 py-2">
+                        <div className='mx-auto font-semibold px-4 md:max-w-7xl'>
+                            <h3>{breadcrumbTitle}</h3>
+                        </div>
+                        <div className="mx-auto flex w-full items-center justify-start px-4 md:max-w-7xl">
+                            <Breadcrumbs breadcrumbs={breadcrumbs} />
+                        </div>
                     </div>
-                </div>
-            )}
+                )}
+            </div>
         </>
     );
 }
